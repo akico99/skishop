@@ -6,6 +6,7 @@
     <title>MUJU SKI RENTAL - 관리자</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="/assets/js/holidays.js"></script>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -152,6 +153,11 @@
         #promo-panel.open #promo-panel-body { display:block; }
         #promo-panel.open .promo-panel-chevron { transform:rotate(180deg); }
         .promo-panel-chevron { transition:transform .2s ease; }
+
+        #holiday-panel-body { display:none; }
+        #holiday-panel.open #holiday-panel-body { display:block; }
+        #holiday-panel.open .holiday-panel-chevron { transform:rotate(180deg); }
+        .holiday-panel-chevron { transition:transform .2s ease; }
 
         #toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(20px); background:#0f172a; color:#fff; padding:10px 20px; border-radius:18px; font-size:13px; font-weight:600; line-height:1.45; text-align:center; width:max-content; max-width:min(90vw, 480px); word-break:keep-all; opacity:0; transition:opacity .3s,transform .3s; pointer-events:none; z-index:9999; }
         #toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
@@ -520,6 +526,42 @@
                     전체 저장
                 </button>
                 <p id="promo-save-status" class="text-[11px] text-center mt-2"></p>
+            </div>
+        </div>
+
+        <!-- 공휴일 관리 — 등록한 날은 홈페이지 견적·예약에서 리프트권 주말 요금으로 계산 -->
+        <div id="holiday-panel" class="bg-white rounded-2xl shadow-sm border border-gray-100 mb-5 overflow-hidden">
+            <button type="button" onclick="document.getElementById('holiday-panel').classList.toggle('open')"
+                    class="w-full flex items-center justify-between px-4 py-3.5">
+                <h2 class="font-bold text-[#0f172a] text-[13px] flex items-center gap-1.5">
+                    <i class="fa-solid fa-calendar-day text-[#6d5acd] text-[12px]"></i> 공휴일 관리
+                </h2>
+                <i class="fa-solid fa-chevron-down holiday-panel-chevron text-gray-400 text-[12px]"></i>
+            </button>
+            <div id="holiday-panel-body" class="px-4 pb-4">
+                <p class="text-[11px] text-gray-500 mb-3 leading-relaxed">
+                    등록한 날은 홈페이지 견적·예약 화면에서 리프트권이 주말 요금으로 계산됩니다.
+                    토·일요일은 등록하지 않아도 주말 요금입니다.
+                </p>
+                <div class="flex gap-2 mb-3">
+                    <label for="holiday-new-date" class="sr-only">공휴일 날짜</label>
+                    <input type="date" id="holiday-new-date"
+                           class="border border-gray-200 rounded-xl px-2.5 py-2 text-[12px] outline-none focus:border-[#6d5acd] transition">
+                    <label for="holiday-new-name" class="sr-only">공휴일 이름</label>
+                    <input type="text" id="holiday-new-name" placeholder="이름 (예: 임시공휴일)" maxlength="20"
+                           onkeydown="if(event.key==='Enter') addHoliday()"
+                           class="flex-1 min-w-0 border border-gray-200 rounded-xl px-3 py-2 text-[12px] outline-none focus:border-[#6d5acd] transition">
+                    <button type="button" onclick="addHoliday()"
+                            class="bg-[#6d5acd] text-white px-4 py-2 rounded-xl text-[12px] font-bold hover:bg-violet-700 transition whitespace-nowrap">
+                        추가
+                    </button>
+                </div>
+                <ul id="holiday-list" class="divide-y divide-gray-100 border border-gray-100 rounded-xl max-h-72 overflow-y-auto"></ul>
+                <button type="button" onclick="saveHolidays()" id="holiday-save-btn"
+                        class="w-full mt-3 bg-[#6d5acd] text-white rounded-xl py-3 font-bold text-[13px] hover:bg-violet-700 transition">
+                    공휴일 저장
+                </button>
+                <p id="holiday-save-status" class="text-[11px] text-center mt-2"></p>
             </div>
         </div>
 
@@ -1036,6 +1078,7 @@ function showDashboard() {
 
     initHeroPanel();
     initPromoPanel();
+    initHolidayPanel();
 }
 
 // ====================================================
@@ -2227,6 +2270,96 @@ window.savePromoPopup = async function() {
 _supabase.auth.getSession().then(function (res) {
     if (res && res.data && res.data.session) showDashboard();
 });
+
+// ====================================================
+// 공휴일 관리 — site_content 'holidays'에 [{ date:'YYYY-MM-DD', name }] 목록으로 저장
+// 저장한 적이 없으면 assets/js/holidays.js의 기본 목록이 홈페이지에 적용되고, 여기에도 그 목록을 보여 줍니다.
+// 저장하면 저장한 목록이 기본 목록을 대신합니다.
+// ====================================================
+const HOLIDAY_WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+let holidayList = [];
+
+function setHolidayStatus(message, tone) {
+    const status = document.getElementById('holiday-save-status');
+    const color = { ok: 'text-green-600 font-medium', warn: 'text-amber-600 font-medium', error: 'text-red-500', info: 'text-gray-400' }[tone];
+    status.textContent = message;
+    status.className = 'text-[11px] text-center mt-2 ' + color;
+}
+
+async function initHolidayPanel() {
+    holidayList = (window.NOLLEOWA_DEFAULT_HOLIDAYS || []).map(h => ({ date: h.date, name: h.name }));
+    try {
+        const { data, error } = await _supabase.from('site_content').select('value').eq('key', 'holidays').maybeSingle();
+        if (error) throw error;
+        if (data && data.value) {
+            const saved = JSON.parse(data.value);
+            if (Array.isArray(saved)) holidayList = saved;
+            setHolidayStatus('', 'info');
+        } else {
+            setHolidayStatus('저장한 적이 없어 기본 공휴일 목록이 적용 중입니다.', 'info');
+        }
+    } catch (err) {
+        setHolidayStatus('저장된 공휴일을 불러오지 못해 기본 목록을 보여 줍니다: ' + err.message, 'error');
+    }
+    renderHolidayList();
+}
+
+function renderHolidayList() {
+    holidayList.sort((a, b) => a.date.localeCompare(b.date));
+    const list = document.getElementById('holiday-list');
+    if (!holidayList.length) {
+        list.innerHTML = '<li class="px-3 py-4 text-[12px] text-gray-400 text-center">등록된 공휴일이 없습니다.</li>';
+        return;
+    }
+    const now = new Date();
+    const today = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+    list.innerHTML = holidayList.map((h, i) => {
+        const weekday = HOLIDAY_WEEKDAYS[new Date(h.date + 'T00:00:00').getDay()];
+        const tone = h.date < today ? 'text-gray-300' : 'text-[#0f172a]';
+        return '<li class="flex items-center gap-3 px-3 py-2 text-[12px] ' + tone + '">'
+            + '<span class="font-bold tabular-nums whitespace-nowrap">' + escHtml(h.date) + ' (' + weekday + ')</span>'
+            + '<span class="flex-1 min-w-0 truncate">' + escHtml(h.name) + '</span>'
+            + '<button type="button" onclick="removeHoliday(' + i + ')" class="text-[11px] font-bold text-red-500 hover:text-red-600"'
+            + ' aria-label="' + escHtml(h.date + ' ' + h.name) + ' 삭제">삭제</button>'
+            + '</li>';
+    }).join('');
+}
+
+window.addHoliday = function() {
+    const dateInput = document.getElementById('holiday-new-date');
+    const nameInput = document.getElementById('holiday-new-name');
+    const date = dateInput.value;
+    if (!date) { showToast('공휴일 날짜를 선택해주세요.'); return; }
+    if (holidayList.some(h => h.date === date)) { showToast('이미 등록된 날짜입니다.'); return; }
+    holidayList.push({ date: date, name: nameInput.value.trim() || '공휴일' });
+    dateInput.value = '';
+    nameInput.value = '';
+    renderHolidayList();
+    setHolidayStatus('저장하지 않은 변경이 있습니다. 공휴일 저장을 눌러 주세요.', 'warn');
+};
+
+window.removeHoliday = function(index) {
+    holidayList.splice(index, 1);
+    renderHolidayList();
+    setHolidayStatus('저장하지 않은 변경이 있습니다. 공휴일 저장을 눌러 주세요.', 'warn');
+};
+
+window.saveHolidays = async function() {
+    const btn = document.getElementById('holiday-save-btn');
+    btn.disabled = true;
+    btn.textContent = '저장 중...';
+    try {
+        const row = { key: 'holidays', value: JSON.stringify(holidayList) };
+        const { error } = await _supabase.from('site_content').upsert([row], { onConflict: 'key' });
+        if (error) throw error;
+        setHolidayStatus('저장되었습니다. 홈페이지를 새로고침하면 반영됩니다.', 'ok');
+    } catch (err) {
+        setHolidayStatus('저장 실패: ' + err.message, 'error');
+    } finally {
+        btn.disabled = false;
+        btn.textContent = '공휴일 저장';
+    }
+};
 
 
 // ====================================================
