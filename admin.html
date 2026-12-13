@@ -2495,7 +2495,8 @@ async function loadReservations(opts) {
     }
 
     try {
-        let q = _supabase.from('reservations').select('*');
+        // 같은 DB에 국가대표·스카이·초이스 예약도 있으므로 놀러와(store_id 4) 예약만 불러옵니다.
+        let q = _supabase.from('reservations').select('*').eq('store_id', 4);
 
         const start  = document.getElementById('filter-start').value;
         const end    = document.getElementById('filter-end').value;
@@ -2744,7 +2745,7 @@ function startLive() {
     renderLiveStatus();
     liveChannel = _supabase
         .channel('admin-reservations')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'reservations' }, onLiveChange)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'reservations', filter: 'store_id=eq.4' }, onLiveChange)
         .subscribe(status => {
             const wasLive = liveState === 'SUBSCRIBED';
             liveState = status;
