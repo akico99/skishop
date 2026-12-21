@@ -8,10 +8,11 @@ const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const outfitSection = html.slice(html.indexOf('id="outfit-section"'), html.indexOf('id="lesson-section"'));
 const requires = (source, pattern, behavior) => assert.ok(pattern.test(source), `Missing behavior: ${behavior}`);
 
-test('explains the 40,000 won package and separates gloves and socks as sales items', () => {
-  requires(outfitSection, /data-rental-offer/, 'a distinct package offer card');
-  requires(outfitSection, /풀세트[\s\S]{0,120}40,000원/, 'the displayed package price');
-  requires(outfitSection, /장비[\s\S]{0,80}의류[\s\S]{0,80}헬멧[\s\S]{0,80}고글/, 'the four included package items');
+test('lists item rental prices and separates gloves and socks as sales items', () => {
+  assert.doesNotMatch(outfitSection, /풀세트/, 'the full-set offer was removed on 2026-12-21');
+  requires(outfitSection, /의류<\/span><strong[^>]*>20,000원/, 'the clothing price');
+  requires(outfitSection, /장비<\/span><strong[^>]*>20,000원/, 'the equipment price');
+  requires(outfitSection, /헬멧<\/span><strong[^>]*>15,000원/, 'the helmet price');
   requires(outfitSection, /장갑·양말은[\s\S]{0,40}판매/, 'the separate-sale note for gloves and socks');
 });
 
@@ -43,8 +44,7 @@ test('defers all outfit and equipment gallery images until they are needed', () 
 test('uses factual, descriptive alternative text for hero slide photos', () => {
   requires(html, /img\.alt\s*=\s*d\.alt\s*\|\|\s*\[texts\.title/, 'descriptive hero-photo alternative text');
   assert.doesNotMatch(html, /<img id="main-slide-img"[^>]*alt="배너"/);
-  requires(html, /title:'풀세트 단돈 40,000원'/, 'a concrete promotional hero hook');
-  requires(html, /desc:'장비 \+ 의류 \+ 헬멧 \+ 고글 · 오픈 한정가'/, 'a clear list of the advertised package items');
+  assert.doesNotMatch(html, /풀세트 단돈/, 'the full-set hero slide was removed on 2026-12-21');
   assert.doesNotMatch(html, /desc:'장비 \+ 의류 \+ 헬멧 \+ 고글 \+ 장갑/);
 });
 
