@@ -6,10 +6,10 @@
     weekend: { '3h': [56000, 45000], '4h': [64000, 50000], '6h': [71000, 56000] }
   };
   const rentalItems = [
-    ['equipment', 'Equipment', 15000],
-    ['clothing', 'Clothing', 15000],
-    ['helmet', 'Helmet', 10000],
-    ['goggles', 'Goggles', 10000],
+    ['equipment', 'Equipment', 20000],
+    ['clothing', 'Clothing', 20000],
+    ['helmet', 'Helmet', 15000],
+    ['goggles', 'Goggles', 15000],
     ['visor', 'Helmet & goggles set', 15000]
   ];
   const money = value => '₩' + value.toLocaleString('en-US');
