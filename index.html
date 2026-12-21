@@ -152,6 +152,21 @@
         .rental-feature-card { position:relative; isolation:isolate; overflow:hidden; color:#fff; background:#0f172a; border:1px solid #1e293b; }
         .rental-price-chip { background:#f8fafc; border:1px solid #e2e8f0; }
         .rental-feature-card .rental-price-chip { background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.16); color:#e2e8f0; }
+        /* 첫 화면 풀세트 가격 안내 (슬라이드 바로 아래, 진입 팝업 이미지와 같은 문구) */
+        .fullset-band { display:grid; gap:14px; }
+        .fullset-price { display:block; margin-top:2px; font-size:40px; font-weight:900; line-height:1.05; letter-spacing:-.03em; }
+        .fullset-price small { font-size:20px; margin-left:2px; }
+        .fullset-items { display:grid; grid-template-columns:1fr 1fr 1.15fr; gap:14px; margin:0; padding:0; list-style:none; }
+        .fullset-items li { position:relative; padding:9px 0 10px; border-radius:12px; text-align:center; }
+        .fullset-items li + li::before { content:'+'; position:absolute; left:-11px; top:50%; transform:translateY(-50%); color:#a5b4fc; font-size:14px; font-weight:900; }
+        .fullset-items span { display:block; font-size:11px; font-weight:700; color:#cbd5e1; }
+        .fullset-items b { display:block; margin-top:2px; font-size:15px; font-weight:900; color:#fff; }
+        .fullset-cta { width:100%; padding:12px 16px; border-radius:12px; background:#fff; color:#5744b4; font-size:14px; font-weight:900; }
+        @media (min-width:1024px) {
+            .fullset-band { grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:28px; padding:22px 28px; }
+            .fullset-price { display:inline; margin:0 0 0 6px; font-size:38px; }
+            .fullset-cta { width:auto; padding:12px 22px; }
+        }
         .lookbook-profile-avatar { background:#0f172a; }
         .lookbook-tabs { display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #e2e8f0; }
         .lookbook-tab { position:relative; padding:12px 8px; color:#64748b; font-size:13px; font-weight:800; }
@@ -947,6 +962,25 @@
                 <i class="fa-solid fa-chevron-right text-[13px] pl-0.5"></i>
             </button>
             <div id="main-slide-dots" class="absolute bottom-4 right-5 flex gap-1.5 z-20"></div>
+        </div>
+    </section>
+
+    <!-- 풀세트 가격 안내: 슬라이드가 넘어가도 첫 화면에 늘 보이도록 슬라이드 바로 아래에 둔다 -->
+    <section class="bg-white px-4 pt-4" aria-label="풀세트 가격 안내">
+        <div class="fullset-band rental-feature-card rounded-2xl p-5">
+            <div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="rounded bg-[#6d5acd] px-2.5 py-1 text-[10px] font-black tracking-[.12em] text-white">26/27 SEASON</span>
+                    <span class="text-[11px] font-semibold text-slate-300">1인 기준 · 주중·주말 같은 가격</span>
+                </div>
+                <p class="mt-3 text-[17px] font-extrabold leading-tight">풀세트 다 빌려도 <strong class="fullset-price">55,000<small>원</small></strong></p>
+            </div>
+            <ul class="fullset-items" aria-label="풀세트 구성">
+                <li class="rental-price-chip"><span>장비</span><b>20,000원</b></li>
+                <li class="rental-price-chip"><span>의류</span><b>20,000원</b></li>
+                <li class="rental-price-chip"><span>헬멧+고글</span><b>15,000원</b></li>
+            </ul>
+            <button type="button" onclick="openQuote()" class="fullset-cta">지금 예약하기 <i class="fa-solid fa-arrow-right ml-1 text-[12px]" aria-hidden="true"></i></button>
         </div>
     </section>
 
@@ -1852,6 +1886,7 @@ function syncToSheet(reservation) {
 function freshFocal() { return { focalX:50, focalY:50, zoom:1 }; }
 // 관리자가 아직 아무것도 등록 안 했을 때 쓰는 기본 슬라이드 3장(하드코딩) — 항상 이걸로 시작, 실패해도 사이트는 정상 동작
 let mainSlidesData = [
+    { img:'./2.jpg', texts:{ badge:'26/27 시즌', title:'풀세트 55,000원', desc:'장비 + 의류 + 헬멧·고글 · 1인 기준' }, links:{}, mobile:freshFocal(), pc:freshFocal() },
     { img:'./1.jpg', texts:{ badge:'26/27 신상', title:'렌탈복도 내 스타일로', desc:'매장에서 직접 보고 고르는 시즌 스키복' }, links:{}, mobile:freshFocal(), pc:freshFocal() },
     { img:'./4.jpg', texts:{ badge:'무료 배달', title:'장비는 스키장 바로 앞까지', desc:'픽업 · 반납도 걱정 없습니다' }, links:{}, mobile:freshFocal(), pc:freshFocal() }
 ];
@@ -3077,10 +3112,11 @@ const PROMO_TEXT_DEFAULTS = {
 const PROMO_DEFAULT = {
     enabledMobile: true,
     enabledPc: true,
-    size: { mobile:{width:414,height:280}, pc:{width:480,height:320} }, // 팝업 박스 너비·높이(px) — 모바일/PC 각각
+    size: { mobile:{width:414,height:420}, pc:{width:414,height:420} }, // 팝업 박스 너비·높이(px) — 모바일/PC 각각 (풀세트 안내 이미지 비율)
     pcPosition: { v:'bottom', h:'center' }, // PC에서 팝업이 뜨는 위치 — 모바일은 항상 하단 고정(바텀시트)
     slides: [
-        { texts:{ eyebrow:'26/27 시즌 신상 입고', title:'올해 제일 {{잘 입은 사람}}', desc:'사장이 직접 고른 트렌디한 신상 스키복\n슬로프 앞까지 무료 배달', buttonText:'룩북 구경하기' }, links:{}, actionType:'section', actionValue:'outfit-section', gradFrom:'', gradTo:'', img:'', mobile:freshFocal(), pc:freshFocal() }
+        // 풀세트 55,000원 안내 이미지. 문구는 이미지에 들어 있고, 아래쪽 빈자리에 '지금 예약하기' 버튼만 얹는다
+        { texts:{ buttonText:'지금 예약하기' }, links:{}, actionType:'quote', actionValue:'', gradFrom:'', gradTo:'', img:'/assets/photos/popup-fullset-55000.jpg?v=20261221', mobile:freshFocal(), pc:freshFocal() }
     ]
 };
 let promoTextStyle = { order:['eyebrow','title','desc','buttonText'], mobile:PROMO_TEXT_DEFAULTS.mobile, pc:PROMO_TEXT_DEFAULTS.pc };
