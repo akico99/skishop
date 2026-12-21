@@ -44,8 +44,15 @@ test('defers all outfit and equipment gallery images until they are needed', () 
 test('uses factual, descriptive alternative text for hero slide photos', () => {
   requires(html, /img\.alt\s*=\s*d\.alt\s*\|\|\s*\[texts\.title/, 'descriptive hero-photo alternative text');
   assert.doesNotMatch(html, /<img id="main-slide-img"[^>]*alt="배너"/);
-  assert.doesNotMatch(html, /풀세트 단돈/, 'the full-set hero slide was removed on 2026-12-21');
+  requires(html, /title:'풀세트 55,000원'/, 'the full-set price as the first default hero slide');
   assert.doesNotMatch(html, /desc:'장비 \+ 의류 \+ 헬멧 \+ 고글 \+ 장갑/);
+});
+
+test('shows the 55,000 won full set and its item prices right below the hero', () => {
+  const band = html.slice(html.indexOf('aria-label="풀세트 가격 안내"'), html.indexOf('id="home-intro-title"'));
+  requires(band, /풀세트 다 빌려도[\s\S]{0,60}55,000/, 'the full-set total');
+  requires(band, /장비<\/span><b>20,000원[\s\S]{0,80}의류<\/span><b>20,000원[\s\S]{0,80}헬멧\+고글<\/span><b>15,000원/, 'the three item prices that add up to the total');
+  requires(band, /onclick="openQuote\(\)"/, 'a booking action');
 });
 
 test('shows the nine full-body model shots in the season lookbook carousel', () => {
