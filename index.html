@@ -1126,7 +1126,7 @@
                     <p class="form-section-title"><i class="fa-solid fa-shirt text-[10px]"></i> 장비 / 의류</p>
                     <div class="space-y-2">
                         <div class="item-row">
-                            <div><p class="font-bold text-[#0f172a] text-[13px]">장비 렌탈</p><p class="text-[10px] text-gray-400">15,000원 / 인</p></div>
+                            <div><p class="font-bold text-[#0f172a] text-[13px]">장비 렌탈</p><p class="text-[10px] text-gray-400">20,000원 / 인</p></div>
                             <div class="flex items-center gap-1.5">
                                 <button id="equip-minus" class="qty-btn" onclick="updateQty('equip',-1)" disabled>−</button>
                                 <span id="equip-qty" class="qty-val">0</span>
@@ -1134,7 +1134,7 @@
                             </div>
                         </div>
                         <div class="item-row">
-                            <div><p class="font-bold text-[#0f172a] text-[13px]">의류 렌탈</p><p class="text-[10px] text-gray-400">15,000원 / 인</p></div>
+                            <div><p class="font-bold text-[#0f172a] text-[13px]">의류 렌탈</p><p class="text-[10px] text-gray-400">20,000원 / 인</p></div>
                             <div class="flex items-center gap-1.5">
                                 <button id="cloth-minus" class="qty-btn" onclick="updateQty('cloth',-1)" disabled>−</button>
                                 <span id="cloth-qty" class="qty-val">0</span>
@@ -1149,7 +1149,7 @@
                     <p class="form-section-title"><i class="fa-solid fa-plus text-[10px]"></i> 추가 옵션</p>
                     <div class="space-y-2">
                         <div class="item-row">
-                            <div><p class="font-bold text-[#0f172a] text-[13px]">헬멧</p><p class="text-[10px] text-gray-400">10,000원 / 개</p></div>
+                            <div><p class="font-bold text-[#0f172a] text-[13px]">헬멧</p><p class="text-[10px] text-gray-400">15,000원 / 개</p></div>
                             <div class="flex items-center gap-1.5">
                                 <button id="helmet-minus" class="qty-btn" onclick="updateQty('helmet',-1)" disabled>−</button>
                                 <span id="helmet-qty" class="qty-val">0</span>
@@ -1157,7 +1157,7 @@
                             </div>
                         </div>
                         <div class="item-row">
-                            <div><p class="font-bold text-[#0f172a] text-[13px]">고글</p><p class="text-[10px] text-gray-400">10,000원 / 개</p></div>
+                            <div><p class="font-bold text-[#0f172a] text-[13px]">고글</p><p class="text-[10px] text-gray-400">15,000원 / 개</p></div>
                             <div class="flex items-center gap-1.5">
                                 <button id="goggle-minus" class="qty-btn" onclick="updateQty('goggle',-1)" disabled>−</button>
                                 <span id="goggle-qty" class="qty-val">0</span>
@@ -1301,27 +1301,13 @@
         <!-- ===== 패널: 의류·장비 ===== -->
         <section id="outfit-section" class="hidden mt-3 rounded-xl border border-gray-100 overflow-hidden bg-white" aria-labelledby="lookbook-heading">
             <div class="px-4 pt-4 pb-4" aria-labelledby="rental-price-title">
-                <div data-rental-offer class="rental-feature-card rounded-2xl p-5">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="rounded bg-[#6d5acd] px-2.5 py-1 text-[10px] font-black tracking-[.12em] text-white">OPEN SPECIAL</span>
-                        <span class="text-[11px] font-semibold text-slate-300">예약금 없음 · 실시간 견적</span>
-                    </div>
-                    <p class="mt-4 text-[13px] font-bold text-slate-300">이번 시즌, 장비와 의류를 한 번에</p>
-                    <h3 id="rental-price-title" class="mt-1 text-[25px] leading-tight font-black tracking-tight">풀세트 <span class="text-[34px]">40,000원</span></h3>
-                    <p class="mt-2 text-[12px] font-semibold text-slate-200">장비 + 의류 + 헬멧 + 고글</p>
-                    <div class="mt-4 flex items-center gap-2 text-[11px]">
-                        <span class="rental-price-chip rounded-lg px-2.5 py-1.5">개별 선택 합계 45,000원</span>
-                        <span class="rounded-lg bg-white px-2.5 py-1.5 font-black text-[#5744b4]">5,000원 할인</span>
-                    </div>
-                </div>
-
-                <h3 class="mt-5 mb-2 text-[13px] font-black text-[#0f172a]"><i class="fa-solid fa-tags text-[#6d5acd] mr-1.5"></i> 렌탈 가격 안내</h3>
+                <h3 class="mb-2 text-[13px] font-black text-[#0f172a]"><i class="fa-solid fa-tags text-[#6d5acd] mr-1.5"></i> 렌탈 가격 안내</h3>
                 <div class="grid grid-cols-2 gap-2">
-                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">의류</span><strong class="text-[12px] text-[#5744b4]">15,000원</strong></div>
-                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">장비</span><strong class="text-[12px] text-[#5744b4]">15,000원</strong></div>
-                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">헬멧</span><strong class="text-[12px] text-[#5744b4]">10,000원</strong></div>
-                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">고글</span><strong class="text-[12px] text-[#5744b4]">10,000원</strong></div>
-                    <div class="rental-price-chip col-span-2 rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">헬멧 + 고글 세트</span><strong class="text-[12px] text-[#5744b4]">15,000원 <span class="text-[10px] text-emerald-600">5,000원 할인</span></strong></div>
+                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">의류</span><strong class="text-[12px] text-[#5744b4]">20,000원</strong></div>
+                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">장비</span><strong class="text-[12px] text-[#5744b4]">20,000원</strong></div>
+                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">헬멧</span><strong class="text-[12px] text-[#5744b4]">15,000원</strong></div>
+                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">고글</span><strong class="text-[12px] text-[#5744b4]">15,000원</strong></div>
+                    <div class="rental-price-chip col-span-2 rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">헬멧 + 고글 세트</span><strong class="text-[12px] text-[#5744b4]">15,000원 <span class="text-[10px] text-emerald-600">15,000원 할인</span></strong></div>
                 </div>
                 <p class="mt-2 text-[10px] leading-relaxed text-slate-500">장갑·양말은 위생상 대여하지 않고 매장에서 판매합니다.</p>
             </div>
@@ -1841,7 +1827,6 @@ function syncToSheet(reservation) {
 function freshFocal() { return { focalX:50, focalY:50, zoom:1 }; }
 // 관리자가 아직 아무것도 등록 안 했을 때 쓰는 기본 슬라이드 3장(하드코딩) — 항상 이걸로 시작, 실패해도 사이트는 정상 동작
 let mainSlidesData = [
-    { img:'./2.jpg', texts:{ badge:'오픈 특가', title:'풀세트 단돈 40,000원', desc:'장비 + 의류 + 헬멧 + 고글 · 오픈 한정가' }, links:{}, mobile:freshFocal(), pc:freshFocal() },
     { img:'./1.jpg', texts:{ badge:'26/27 신상', title:'렌탈복도 내 스타일로', desc:'매장에서 직접 보고 고르는 시즌 스키복' }, links:{}, mobile:freshFocal(), pc:freshFocal() },
     { img:'./4.jpg', texts:{ badge:'무료 배달', title:'장비는 스키장 바로 앞까지', desc:'픽업 · 반납도 걱정 없습니다' }, links:{}, mobile:freshFocal(), pc:freshFocal() }
 ];
@@ -2064,9 +2049,9 @@ const PRICES = {
         '4h': { wday:{ adult:53000, child:42000 }, wend:{ adult:64000, child:50000 } },
         '6h': { wday:{ adult:61000, child:48000 }, wend:{ adult:71000, child:56000 } }
     },
-    equip: 15000,
-    cloth: 15000,
-    helmet: 10000, goggle: 10000, visor: 15000
+    equip: 20000,
+    cloth: 20000,
+    helmet: 15000, goggle: 15000, visor: 15000   // 2026-12-21 가격 변경
 };
 // 리프트권 정상가 (리조트 판매가) — 예약 화면에서 할인가와 함께 보여 줌
 PRICES.liftNormal = {
@@ -2406,8 +2391,8 @@ function sqBlock(i) {
             if (sqAns.cloth) parts.push('의류 ' + sqAns.cloth + '명');
             inner = sqEditChip(parts.length ? parts.join(' · ') : '렌탈 필요 없음', i);
         } else {
-            inner = '<p class="sq-sub">스키·보드 장비 · 15,000원 / 인</p>' + sqNumChips('equip', sqAns.equip) +
-                    '<p class="sq-sub">스키복·보드복 의류 · 15,000원 / 인</p>' + sqNumChips('cloth', sqAns.cloth) +
+            inner = '<p class="sq-sub">스키·보드 장비 · 20,000원 / 인</p>' + sqNumChips('equip', sqAns.equip) +
+                    '<p class="sq-sub">스키복·보드복 의류 · 20,000원 / 인</p>' + sqNumChips('cloth', sqAns.cloth) +
                     sqOkBtn(4, true);
         }
     } else if (i === 5) {
@@ -3070,7 +3055,6 @@ const PROMO_DEFAULT = {
     size: { mobile:{width:414,height:280}, pc:{width:480,height:320} }, // 팝업 박스 너비·높이(px) — 모바일/PC 각각
     pcPosition: { v:'bottom', h:'center' }, // PC에서 팝업이 뜨는 위치 — 모바일은 항상 하단 고정(바텀시트)
     slides: [
-        { texts:{ eyebrow:'무주 스키 렌탈 신규 오픈', title:'풀세트 {{40,000원}}', desc:'장비 + 의류 + 헬멧 + 고글\n오픈 기념 한정 특가', buttonText:'지금 예약하기' }, links:{}, actionType:'quote', actionValue:'', gradFrom:'', gradTo:'', img:'', mobile:freshFocal(), pc:freshFocal() },
         { texts:{ eyebrow:'26/27 시즌 신상 입고', title:'올해 제일 {{잘 입은 사람}}', desc:'사장이 직접 고른 트렌디한 신상 스키복\n슬로프 앞까지 무료 배달', buttonText:'룩북 구경하기' }, links:{}, actionType:'section', actionValue:'outfit-section', gradFrom:'', gradTo:'', img:'', mobile:freshFocal(), pc:freshFocal() }
     ]
 };
