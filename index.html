@@ -1199,22 +1199,6 @@
                     <p class="form-section-title"><i class="fa-solid fa-plus text-[10px]"></i> 추가 옵션</p>
                     <div class="space-y-2">
                         <div class="item-row">
-                            <div><p class="font-bold text-[#0f172a] text-[13px]">헬멧</p><p class="text-[10px] text-gray-400">15,000원 / 개</p></div>
-                            <div class="flex items-center gap-1.5">
-                                <button id="helmet-minus" class="qty-btn" onclick="updateQty('helmet',-1)" disabled>−</button>
-                                <span id="helmet-qty" class="qty-val">0</span>
-                                <button class="qty-btn" onclick="updateQty('helmet',1)">+</button>
-                            </div>
-                        </div>
-                        <div class="item-row">
-                            <div><p class="font-bold text-[#0f172a] text-[13px]">고글</p><p class="text-[10px] text-gray-400">15,000원 / 개</p></div>
-                            <div class="flex items-center gap-1.5">
-                                <button id="goggle-minus" class="qty-btn" onclick="updateQty('goggle',-1)" disabled>−</button>
-                                <span id="goggle-qty" class="qty-val">0</span>
-                                <button class="qty-btn" onclick="updateQty('goggle',1)">+</button>
-                            </div>
-                        </div>
-                        <div class="item-row">
                             <div><p class="font-bold text-[#0f172a] text-[13px]">헬멧+고글 (바이저)</p><p class="text-[10px] text-gray-400">15,000원 / 개</p></div>
                             <div class="flex items-center gap-1.5">
                                 <button id="visor-minus" class="qty-btn" onclick="updateQty('visor',-1)" disabled>−</button>
@@ -2311,7 +2295,7 @@ window.openQuote = function() {
    모아둔 답은 기존 견적 폼(qtys·폼 필드)에 그대로 넣고 기존 제출 함수(onReserve)를 호출합니다. */
 const SQ_TOTAL = 6;
 const SQ_LIFT_LABEL  = { '3h':'3시간권', '4h':'4시간권', '6h':'6시간권' };
-const SQ_EXTRA_LABEL = { visor:'헬멧+고글 세트', helmet:'헬멧', goggle:'고글' };
+const SQ_EXTRA_LABEL = { visor:'헬멧+고글 세트' };
 const SQ_TIMES = (() => {
     const out = [];
     for (let m = 7*60 + 30; m <= 23*60; m += 30) {
@@ -2462,7 +2446,7 @@ function sqBlock(i) {
                 : SQ_EXTRA_LABEL[sqAns.extra] + ' ' + sqAns.extraCount + '개', i);
         } else {
             inner = '<div class="sq-chips">' +
-                [['visor','헬멧+고글 세트'],['helmet','헬멧만'],['goggle','고글만'],['own','헬멧 지참']]
+                [['visor','헬멧+고글 세트'],['own','헬멧 지참']]
                     .map(o => '<button type="button" class="sq-chip' + (sqAns.extra === o[0] ? ' on' : '') +
                               '" onclick="sqPick(\'extra\',\'' + o[0] + '\')">' + o[1] + '</button>').join('') +
                 '</div>';
