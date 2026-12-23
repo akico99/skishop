@@ -15,5 +15,5 @@ test('provides a visible static heading and factual service introduction', () =>
   assert.ok(heading, 'homepage should contain an H1 in the initial HTML');
   assert.doesNotMatch(heading[1], /\bhidden\b|display\s*:\s*none|aria-hidden\s*=\s*["']true/i);
   assert.match(heading[2], /무주리조트스키장 앞 무주스키샵·렌탈샵/);
-  assert.match(html, /무주덕유산리조트 정문 앞에서 스키·보드 장비와 의류 대여, 리프트권 할인, 슬로프 앞 배달을 안내합니다\./);
+  assert.match(html, /무주덕유산리조트 정문 앞에서 스키·보드 장비와 의류 대여, 리프트권 할인, 스키장 앞 지정된 주차장까지 장비 배달을 안내합니다\./);
 });
