@@ -51,7 +51,7 @@ test('uses factual, descriptive alternative text for hero slide photos', () => {
 test('shows the 55,000 won full set and its item prices right below the hero', () => {
   const band = html.slice(html.indexOf('aria-label="풀세트 가격 안내"'), html.indexOf('id="home-intro-title"'));
   requires(band, /풀세트 다 빌려도[\s\S]{0,60}55,000/, 'the full-set total');
-  requires(band, /장비<\/span><b>20,000원[\s\S]{0,80}의류<\/span><b>20,000원[\s\S]{0,80}헬멧\+고글<\/span><b>15,000원/, 'the three item prices that add up to the total');
+  requires(band, /장비<\/span><b>20,000원[\s\S]{0,80}의류<\/span><b>20,000원[\s\S]{0,80}바이저헬멧<\/span><b>15,000원/, 'the three item prices that add up to the total');
   requires(band, /onclick="openQuote\(\)"/, 'a booking action');
 });
 
