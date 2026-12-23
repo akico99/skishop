@@ -978,7 +978,7 @@
             <ul class="fullset-items" aria-label="풀세트 구성">
                 <li class="rental-price-chip"><span>장비</span><b>20,000원</b></li>
                 <li class="rental-price-chip"><span>의류</span><b>20,000원</b></li>
-                <li class="rental-price-chip"><span>헬멧+고글</span><b>15,000원</b></li>
+                <li class="rental-price-chip"><span>바이저헬멧</span><b>15,000원</b></li>
             </ul>
             <button type="button" onclick="openQuote()" class="fullset-cta">지금 예약하기 <i class="fa-solid fa-arrow-right ml-1 text-[12px]" aria-hidden="true"></i></button>
         </div>
@@ -1199,7 +1199,7 @@
                     <p class="form-section-title"><i class="fa-solid fa-plus text-[10px]"></i> 추가 옵션</p>
                     <div class="space-y-2">
                         <div class="item-row">
-                            <div><p class="font-bold text-[#0f172a] text-[13px]">헬멧+고글 (바이저)</p><p class="text-[10px] text-gray-400">15,000원 / 개</p></div>
+                            <div><p class="font-bold text-[#0f172a] text-[13px]">바이저헬멧</p><p class="text-[10px] text-gray-400">15,000원 / 개</p></div>
                             <div class="flex items-center gap-1.5">
                                 <button id="visor-minus" class="qty-btn" onclick="updateQty('visor',-1)" disabled>−</button>
                                 <span id="visor-qty" class="qty-val">0</span>
@@ -1348,9 +1348,7 @@
                 <div class="grid grid-cols-2 gap-2">
                     <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">의류</span><strong class="text-[12px] text-[#5744b4]">20,000원</strong></div>
                     <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">장비</span><strong class="text-[12px] text-[#5744b4]">20,000원</strong></div>
-                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">헬멧</span><strong class="text-[12px] text-[#5744b4]">15,000원</strong></div>
-                    <div class="rental-price-chip rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">고글</span><strong class="text-[12px] text-[#5744b4]">15,000원</strong></div>
-                    <div class="rental-price-chip col-span-2 rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">헬멧 + 고글 세트</span><strong class="text-[12px] text-[#5744b4]">15,000원 <span class="text-[10px] text-emerald-600">15,000원 할인</span></strong></div>
+                    <div class="rental-price-chip col-span-2 rounded-xl px-3 py-2.5 flex items-center justify-between"><span class="text-[12px] font-bold text-slate-600">바이저헬멧</span><strong class="text-[12px] text-[#5744b4]">15,000원</strong></div>
                 </div>
                 <p class="mt-2 text-[10px] leading-relaxed text-slate-500">장갑·양말은 위생상 대여하지 않고 매장에서 판매합니다.</p>
             </div>
@@ -1486,8 +1484,8 @@
                     <button type="button" class="lookbook-tile" data-story-item data-story-category="equipment" data-story-src="./assets/photos/lookbook/equip-boots.jpg" data-story-title="사이즈별 보드 부츠" data-story-tag="#부츠전사이즈" data-story-note="실제 보유 장비">
                         <img src="./assets/photos/lookbook/equip-boots.jpg" alt="무주놀러와스키샵 매장 선반에 사이즈별로 정리된 보드 부츠" width="1080" height="1080" loading="lazy" decoding="async"><span class="lookbook-tile-tag">실제 보유 장비</span><span class="lookbook-tile-label">#부츠전사이즈</span>
                     </button>
-                    <button type="button" class="lookbook-tile" data-story-item data-story-category="equipment" data-story-src="./assets/photos/lookbook/equip-helmets.jpg" data-story-title="고글 일체형 헬멧" data-story-tag="#헬멧고글" data-story-note="실제 보유 장비">
-                        <img src="./assets/photos/lookbook/equip-helmets.jpg" alt="무주놀러와스키샵 매장 선반에 놓인 고글 일체형 헬멧" width="1080" height="1080" loading="lazy" decoding="async"><span class="lookbook-tile-tag">실제 보유 장비</span><span class="lookbook-tile-label">#헬멧고글</span>
+                    <button type="button" class="lookbook-tile" data-story-item data-story-category="equipment" data-story-src="./assets/photos/lookbook/equip-helmets.jpg" data-story-title="바이저헬멧" data-story-tag="#바이저헬멧" data-story-note="실제 보유 장비">
+                        <img src="./assets/photos/lookbook/equip-helmets.jpg" alt="무주놀러와스키샵 매장 선반에 놓인 바이저헬멧" width="1080" height="1080" loading="lazy" decoding="async"><span class="lookbook-tile-tag">실제 보유 장비</span><span class="lookbook-tile-label">#바이저헬멧</span>
                     </button>
                     <button type="button" class="lookbook-tile" data-story-item data-story-category="equipment" data-story-src="./assets/photos/lookbook/equip-helmets-side.jpg" data-story-title="헬멧 사이즈별 진열" data-story-tag="#헬멧사이즈" data-story-note="실제 보유 장비">
                         <img src="./assets/photos/lookbook/equip-helmets-side.jpg" alt="무주놀러와스키샵 매장의 헬멧 진열장" width="1080" height="1080" loading="lazy" decoding="async"><span class="lookbook-tile-tag">실제 보유 장비</span><span class="lookbook-tile-label">#헬멧사이즈</span>
@@ -1870,7 +1868,7 @@ function syncToSheet(reservation) {
 function freshFocal() { return { focalX:50, focalY:50, zoom:1 }; }
 // 관리자가 아직 아무것도 등록 안 했을 때 쓰는 기본 슬라이드 3장(하드코딩) — 항상 이걸로 시작, 실패해도 사이트는 정상 동작
 let mainSlidesData = [
-    { img:'./2.jpg', texts:{ badge:'26/27 시즌', title:'풀세트 55,000원', desc:'장비 + 의류 + 헬멧·고글 · 1인 기준' }, links:{}, mobile:freshFocal(), pc:freshFocal() },
+    { img:'./2.jpg', texts:{ badge:'26/27 시즌', title:'풀세트 55,000원', desc:'장비 + 의류 + 바이저헬멧 · 1인 기준' }, links:{}, mobile:freshFocal(), pc:freshFocal() },
     { img:'./1.jpg', texts:{ badge:'26/27 신상', title:'렌탈복도 내 스타일로', desc:'매장에서 직접 보고 고르는 시즌 스키복' }, links:{}, mobile:freshFocal(), pc:freshFocal() },
     { img:'./4.jpg', texts:{ badge:'무료 배달', title:'스키장 앞 지정된 주차장까지', desc:'장비 픽업 · 반납도 걱정 없습니다' }, links:{}, mobile:freshFocal(), pc:freshFocal() }
 ];
@@ -2123,7 +2121,7 @@ function priceLines(src, dateStr) {
     const add = (label, unit, q) => { q = n(q); if (q) lines.push({ label, qty: q, unit, normal: unit, amount: unit * q, normalAmount: unit * q }); };
     add('장비 렌탈', PRICES.equip, n(src.equip_normal) + n(src.equip_premium));
     add('의류 렌탈', PRICES.cloth, n(src.cloth_normal) + n(src.cloth_premium));
-    add('헬멧+고글 세트', PRICES.visor, src.visor_count);
+    add('바이저헬멧', PRICES.visor, src.visor_count);
     add('헬멧', PRICES.helmet, src.helmet_count);
     add('고글', PRICES.goggle, src.goggle_count);
     const total = lines.reduce((s, l) => s + l.amount, 0);
@@ -2295,7 +2293,7 @@ window.openQuote = function() {
    모아둔 답은 기존 견적 폼(qtys·폼 필드)에 그대로 넣고 기존 제출 함수(onReserve)를 호출합니다. */
 const SQ_TOTAL = 6;
 const SQ_LIFT_LABEL  = { '3h':'3시간권', '4h':'4시간권', '6h':'6시간권' };
-const SQ_EXTRA_LABEL = { visor:'헬멧+고글 세트' };
+const SQ_EXTRA_LABEL = { visor:'바이저헬멧' };
 const SQ_TIMES = (() => {
     const out = [];
     for (let m = 7*60 + 30; m <= 23*60; m += 30) {
@@ -2440,13 +2438,13 @@ function sqBlock(i) {
                     sqOkBtn(4, true);
         }
     } else if (i === 5) {
-        label = '헬멧·고글이 필요하세요?';
+        label = '바이저헬멧이 필요하세요?';
         if (done) {
             inner = sqEditChip(sqAns.extra === 'own' ? '헬멧 지참' : sqAns.extra === 'none' ? '보호장비 필요 없음'
                 : SQ_EXTRA_LABEL[sqAns.extra] + ' ' + sqAns.extraCount + '개', i);
         } else {
             inner = '<div class="sq-chips">' +
-                [['visor','헬멧+고글 세트'],['own','헬멧 지참']]
+                [['visor','바이저헬멧'],['own','헬멧 지참']]
                     .map(o => '<button type="button" class="sq-chip' + (sqAns.extra === o[0] ? ' on' : '') +
                               '" onclick="sqPick(\'extra\',\'' + o[0] + '\')">' + o[1] + '</button>').join('') +
                 '</div>';
@@ -2581,7 +2579,7 @@ window.sqConfirm = function(i) {
             return fail('리프트권 인원을 1명 이상 선택해주세요.');
         }
     } else if (i === 5) {
-        if (!sqAns.extra) return fail('헬멧·고글 옵션을 선택해주세요.');
+        if (!sqAns.extra) return fail('바이저헬멧 옵션을 선택해주세요.');
         if (!sqNoCount(sqAns.extra) && sqAns.extraCount < 1) return fail('개수를 1개 이상 선택해주세요.');
     }
 
@@ -3100,7 +3098,7 @@ const PROMO_DEFAULT = {
     pcPosition: { v:'bottom', h:'center' }, // PC에서 팝업이 뜨는 위치 — 모바일은 항상 하단 고정(바텀시트)
     slides: [
         // 풀세트 55,000원 안내 이미지. 문구는 이미지에 들어 있고, 아래쪽 빈자리에 '지금 예약하기' 버튼만 얹는다
-        { texts:{ buttonText:'지금 예약하기' }, links:{}, actionType:'quote', actionValue:'', gradFrom:'', gradTo:'', img:'/assets/photos/popup-fullset-55000.jpg?v=20261221', mobile:freshFocal(), pc:freshFocal() }
+        { texts:{ buttonText:'지금 예약하기' }, links:{}, actionType:'quote', actionValue:'', gradFrom:'', gradTo:'', img:'/assets/photos/popup-fullset-55000.jpg?v=20261223', mobile:freshFocal(), pc:freshFocal() }
     ]
 };
 let promoTextStyle = { order:['eyebrow','title','desc','buttonText'], mobile:PROMO_TEXT_DEFAULTS.mobile, pc:PROMO_TEXT_DEFAULTS.pc };
