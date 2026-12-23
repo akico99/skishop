@@ -8,9 +8,7 @@
   const rentalItems = [
     ['equipment', 'Equipment', 20000],
     ['clothing', 'Clothing', 20000],
-    ['helmet', 'Helmet', 15000],
-    ['goggles', 'Goggles', 15000],
-    ['visor', 'Helmet & goggles set', 15000]
+    ['visor', 'Visor helmet', 15000]
   ];
   const money = value => '₩' + value.toLocaleString('en-US');
 
