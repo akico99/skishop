@@ -2963,7 +2963,8 @@ const LOOKUP_UNPAID = ['예약 신청(미입금)', '예약 완료(미입금)'];
 const LOOKUP_STATE_COLOR = { '예약 신청(미입금)':'bg-violet-100 text-violet-700', '예약 완료(미입금)':'bg-amber-100 text-amber-700', '예약 완료':'bg-green-100 text-green-700', '취소':'bg-red-100 text-red-600' };
 function lookupState(r) {
     if (r.status === '취소' || r.deposit_status === '취소') return '취소';
-    if (r.deposit_status === '입금' || r.deposit_status === '예약 완료') return '예약 완료';
+    // Npay·SB예약완료는 입금이 확인된 예약 (2026-12-24 놀러와 예약상태 추가)
+    if (['입금', '예약 완료', 'Npay', 'SB예약완료'].includes(r.deposit_status)) return '예약 완료';
     if (r.deposit_status === '부분입금' || r.deposit_status === '예약 완료(미입금)') return '예약 완료(미입금)';
     return '예약 신청(미입금)';
 }

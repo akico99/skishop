@@ -24,6 +24,9 @@
         .st-req    { background:#dbeafe; color:#1d4ed8; }
         .st-hold   { background:#fef3c7; color:#b45309; }
         .st-done   { background:#dcfce7; color:#15803d; }
+.st-sb     { background:#ede9fe; color:#6d28d9; }
+.st-partial { background:#fef9c3; color:#a16207; }
+.st-npay   { background:#d1fae5; color:#047857; }
         .st-cancel { background:#fee2e2; color:#dc2626; }
         .st-lesson { background:#ede9fe; color:#6d28d9; }
         .stat-card { cursor:pointer; transition:box-shadow .15s, transform .1s; }
@@ -620,6 +623,9 @@
                         <option>예약 신청(미입금)</option>
                         <option>예약 완료(미입금)</option>
                         <option>예약 완료</option>
+                        <option>SB예약완료</option>
+                        <option>부분입금</option>
+                        <option>Npay</option>
                         <option>취소</option>
                     </select>
                 </div>
@@ -732,6 +738,9 @@
                         <option>예약 신청(미입금)</option>
                         <option>예약 완료(미입금)</option>
                         <option>예약 완료</option>
+                        <option>SB예약완료</option>
+                        <option>부분입금</option>
+                        <option>Npay</option>
                         <option>취소</option>
                     </select>
                 </div>
@@ -959,6 +968,9 @@
                         <option>예약 신청(미입금)</option>
                         <option>예약 완료(미입금)</option>
                         <option>예약 완료</option>
+                        <option>SB예약완료</option>
+                        <option>부분입금</option>
+                        <option>Npay</option>
                     </select>
                 </div>
                 <label class="flex items-start gap-2 bg-blue-50 border border-blue-100 rounded-xl p-3">
@@ -2376,14 +2388,15 @@ try {
 let flashIds = new Set();      // 방금 실시간으로 들어오거나 바뀐 카드 (한 번 반짝임)
 
 // 진행 상태(입금 상태) 4단계
-const STATES = ['예약 신청(미입금)', '예약 완료(미입금)', '예약 완료', '취소'];
+// 예약사이트와 같은 놀러와 예약상태 (SB예약완료·부분입금·Npay는 2026-12-24 추가)
+const STATES = ['예약 신청(미입금)', '예약 완료(미입금)', '예약 완료', 'SB예약완료', '부분입금', 'Npay', '취소'];
 const UNPAID_STATES = ['예약 신청(미입금)', '예약 완료(미입금)'];
-const STATE_CLASS = { '예약 신청(미입금)': 'st-req', '예약 완료(미입금)': 'st-hold', '예약 완료': 'st-done', '취소': 'st-cancel' };
+const STATE_CLASS = { '예약 신청(미입금)': 'st-req', '예약 완료(미입금)': 'st-hold', '예약 완료': 'st-done', 'SB예약완료': 'st-sb', '부분입금': 'st-partial', 'Npay': 'st-npay', '취소': 'st-cancel' };
 function stateOf(r) {
     if (!r) return STATES[0];
     if (r.status === '취소' || r.deposit_status === '취소') return '취소';
     if (r.deposit_status === '입금' || r.deposit_status === '예약 완료') return '예약 완료';
-    if (r.deposit_status === '부분입금' || r.deposit_status === '예약 완료(미입금)') return '예약 완료(미입금)';
+    if (STATES.includes(r.deposit_status)) return r.deposit_status;
     return STATES[0];
 }
 function stateBadge(r) {
