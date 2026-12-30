@@ -258,8 +258,8 @@
 		weekend: { 3: [56000, 45000], 4: [64000, 50000], 6: [71000, 56000] }
 	};
 	var ITEMS = [
-		{ name: 'equip', label: '장비', price: 20000 },
-		{ name: 'wear', label: '의류', price: 20000 }
+		{ name: 'equip', label: '장비(스키 or 보드)', price: 20000 },
+		{ name: 'wear', label: '의류(상하의 세트)', price: 20000 }
 	];
 	var DAY_LABELS = { weekday: '주중 (월~금)', weekend: '주말 (토·일)' };
 	var MAX_COUNT = 20;

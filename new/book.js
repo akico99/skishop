@@ -90,8 +90,8 @@
 		var day = dayType(fields.visitDate.value);
 		var lines = [];
 		var saving = 0;
-		if (counts.equip) lines.push({ label: '장비', count: counts.equip, amount: counts.equip * RENTAL_PRICE.equip });
-		if (counts.wear) lines.push({ label: '의류', count: counts.wear, amount: counts.wear * RENTAL_PRICE.wear });
+		if (counts.equip) lines.push({ label: '장비(스키 or 보드)', count: counts.equip, amount: counts.equip * RENTAL_PRICE.equip });
+		if (counts.wear) lines.push({ label: '의류(상하의 세트)', count: counts.wear, amount: counts.wear * RENTAL_PRICE.wear });
 		if (hours) {
 			var discounted = LIFT_DISCOUNTED[day][hours];
 			var regular = LIFT_REGULAR[day][hours];
