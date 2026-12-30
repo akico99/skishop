@@ -163,6 +163,15 @@
 
 	// 사진 넘기기
 	if (window.Swiper) {
+		// 첫 화면: 슬로프에서 렌탈복을 입은 실제 사진
+		new Swiper('.hero-swiper', {
+			loop: true,
+			effect: 'fade',
+			fadeEffect: { crossFade: true },
+			speed: reduceMotion ? 0 : 1000,
+			autoplay: reduceMotion ? false : { delay: 4000, disableOnInteraction: false },
+			pagination: { el: '.hero_dots', clickable: true }
+		});
 		// 의류 모델컷: 화면 폭에 따라 1~3장씩 보이고 좌우로 넘긴다
 		var lookBox = document.querySelector('.look-swiper');
 		new Swiper(lookBox, {
@@ -319,6 +328,8 @@
 	form.addEventListener('change', updateReceipt);
 	updateReceipt();
 })();
+
+
 
 
 
