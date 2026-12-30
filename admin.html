@@ -1066,7 +1066,8 @@ async function adminLogin() {
 
 async function adminLogout() {
     stopLive();
-    await _supabase.auth.signOut();
+    // 이 기기만 로그아웃 (기본값은 같은 계정의 다른 기기 로그인까지 모두 끊는다)
+    await _supabase.auth.signOut({ scope: 'local' });
     document.getElementById('dashboard').classList.add('hidden');
     document.getElementById('login-screen').classList.remove('hidden');
     document.getElementById('admin-pw').value = '';
