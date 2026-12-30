@@ -171,6 +171,15 @@
 			autoplay: reduceMotion ? false : { delay: 4000, disableOnInteraction: false },
 			pagination: { el: '.hero_dots', clickable: true }
 		});
+		// 첫 화면 모델컷 카드: 매장 사진과 엇갈리게 넘어간다
+		new Swiper('.hero_look', {
+			loop: true,
+			effect: 'fade',
+			fadeEffect: { crossFade: true },
+			allowTouchMove: false,
+			speed: reduceMotion ? 0 : 900,
+			autoplay: reduceMotion ? false : { delay: 4000, disableOnInteraction: false }
+		});
 		// 의류 모델컷: 화면 폭에 따라 1~3장씩 보이고 좌우로 넘긴다
 		var lookBox = document.querySelector('.look-swiper');
 		new Swiper(lookBox, {
@@ -327,6 +336,8 @@
 	form.addEventListener('change', updateReceipt);
 	updateReceipt();
 })();
+
+
 
 
 
