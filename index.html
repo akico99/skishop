@@ -127,7 +127,7 @@
 			<a href="#c_guide">이용방법</a>
 			<a href="/blog/">블로그</a>
 			<a class="gnb_calc" href="#c_calc">견적 내기</a>
-			<a class="gnb_book" href="/reserve.html#reserve">실시간 예약</a>
+			<a class="gnb_book" href="#book" data-book>실시간 예약</a>
 		</nav>
 		<a class="hd_tel" href="tel:010-9616-3421"><i class="xi-call" aria-hidden="true"></i>010-9616-3421</a>
 		<button type="button" class="hd_menu" aria-controls="gnb" aria-expanded="false"><i class="xi-bars" aria-hidden="true"></i><span class="sound_only">메뉴 열기</span></button>
@@ -148,17 +148,17 @@
 				<p class="hp_value"><span class="odo" data-value="40,000" aria-label="40,000원">40,000</span><span class="hp_won">원</span></p>
 			</div>
 			<div class="hero_btns">
-				<a class="btn btn_violet" href="/reserve.html#reserve">실시간 예약 <i class="xi-arrow-right" aria-hidden="true"></i></a>
+				<a class="btn btn_violet" href="#book" data-book>실시간 예약 <i class="xi-arrow-right" aria-hidden="true"></i></a>
 				<a class="btn btn_glass" href="#c_calc">견적 먼저 보기</a>
 			</div>
 		</div>
 		<div class="hero_visual">
 			<div class="swiper hero-swiper">
 				<div class="swiper-wrapper">
-					<div class="swiper-slide"><img src="/new/img/slope/1.jpg" fetchpriority="high" width="1200" height="1200" alt="MJ-03 블루 렌탈복을 입고 슬로프에 선 모델"></div>
-					<div class="swiper-slide"><img src="/new/img/slope/2.jpg" width="1200" height="1200" alt="TPC 화이트 렌탈복을 입고 슬로프에 선 모델"></div>
-					<div class="swiper-slide"><img src="/new/img/slope/3.jpg" width="1200" height="1200" alt="MJ-03 실버 렌탈복을 입고 슬로프에 선 모델"></div>
-					<div class="swiper-slide"><img src="/new/img/slope/4.jpg" width="1200" height="1200" alt="MJ-03 차콜 렌탈복을 입고 보드를 든 모델"></div>
+					<div class="swiper-slide"><img src="/new/img/slope/1.jpg" fetchpriority="high" width="1200" height="1200" alt="MJ-03 블루 렌탈복을 입고 산 정상 슬로프에 선 모델"></div>
+					<div class="swiper-slide"><img src="/new/img/slope/2.jpg" width="1200" height="1200" alt="TPC 화이트 렌탈복을 입고 스키장 광장에 선 모델"></div>
+					<div class="swiper-slide"><img src="/new/img/slope/3.jpg" width="1200" height="1200" alt="MJ-03 실버 렌탈복을 입고 숲길 슬로프를 걷는 모델"></div>
+					<div class="swiper-slide"><img src="/new/img/slope/4.jpg" width="1200" height="1200" alt="MJ-03 차콜 렌탈복을 입고 야간 슬로프에서 보드를 든 모델"></div>
 				</div>
 				<div class="hero_dots"></div>
 			</div>
@@ -176,7 +176,7 @@
 		</div>
 		<p class="party_result" aria-live="polite"><small>장비+의류 세트로 빌리면</small><b><span id="party_total">80,000</span>원</b></p>
 		<div class="party_btns">
-			<a class="party_book" href="/reserve.html#reserve">이 인원으로 예약</a>
+			<a class="party_book" href="#book" data-book="party">이 인원으로 예약</a>
 			<a class="party_more" href="#c_calc">리프트권까지 계산</a>
 		</div>
 	</div>
@@ -197,7 +197,7 @@
 				<span class="stamp" aria-hidden="true">주말에도<b>같은 값</b></span>
 				<span>장비+의류 풀세트 1인</span>
 				<b>40,000<small>원</small></b>
-				<a href="/reserve.html#reserve">풀세트 예약 <i class="xi-arrow-right" aria-hidden="true"></i></a>
+				<a href="#book" data-book="set">풀세트 예약 <i class="xi-arrow-right" aria-hidden="true"></i></a>
 			</div>
 		</div>
 	</div>
@@ -245,7 +245,7 @@
 	<div class="inner">
 		<div class="sh reveal">
 			<div><p class="sh_tag">의류 렌탈</p><h2 class="sh_title">오늘은 <em>어떤 옷</em>으로<br>놀러 갈까요?</h2></div>
-			<p class="sh_desc">옆으로 넘겨 7가지 렌탈복을 둘러보세요. 모델컷이라 방문일 재고에 따라 고를 수 있는 옷과 사이즈가 다를 수 있어요.</p>
+			<p class="sh_desc">옆으로 넘겨 6가지 렌탈복을 둘러보세요. 모델컷이라 방문일 재고에 따라 고를 수 있는 옷과 사이즈가 다를 수 있어요.</p>
 		</div>
 		<div class="wear_wrap">
 			<div class="look_picker reveal">
@@ -256,7 +256,6 @@
 						<div class="swiper-slide"><img loading="lazy" src="/assets/photos/lookbook/full-mj03-silver.jpg" width="900" height="1200" alt="실버·블랙 렌탈 스키복 전신 모델컷"></div>
 						<div class="swiper-slide"><img loading="lazy" src="/assets/photos/lookbook/full-mj01-white.jpg" width="900" height="1200" alt="올화이트 렌탈 스키복 전신 모델컷"></div>
 						<div class="swiper-slide"><img loading="lazy" src="/assets/photos/lookbook/full-tpc-white-f.jpg" width="900" height="1200" alt="화이트·라임 여성 렌탈 스키복 전신 모델컷"></div>
-						<div class="swiper-slide"><img loading="lazy" src="/assets/photos/lookbook/full-tpc-white-m.jpg" width="900" height="1200" alt="화이트·라임 남성 렌탈 스키복 전신 모델컷"></div>
 						<div class="swiper-slide"><img loading="lazy" src="/assets/photos/lookbook/full-forest.jpg" width="900" height="1200" alt="다크그린·그레이 렌탈 스키복 전신 모델컷"></div>
 					</div>
 					<span class="look_badge">26/27 렌탈복</span>
@@ -270,7 +269,7 @@
 				<ul class="check_list">
 					<li><i class="xi-check" aria-hidden="true"></i>아동부터 성인 XXL까지 사이즈별로 준비</li>
 					<li><i class="xi-check" aria-hidden="true"></i>입어 보고 안 맞으면 현장에서 바로 교체</li>
-					<li><i class="xi-check" aria-hidden="true"></i>7가지 디자인 중 방문일 재고 안에서 골라 입어요</li>
+					<li><i class="xi-check" aria-hidden="true"></i>6가지 디자인 중 방문일 재고 안에서 골라 입어요</li>
 				</ul>
 				<a class="btn btn_line" href="/reserve.html#lookbook">시즌 룩북 전체 보기 <i class="xi-arrow-right" aria-hidden="true"></i></a>
 			</div>
@@ -391,7 +390,7 @@
 			</div>
 		</div>
 		<ol class="guide_steps" id="guide_reserved" role="tabpanel" aria-labelledby="tab_reserved">
-			<li class="reveal"><b>1</b><h3>견적 보고 예약</h3><p>실시간 예약이나 네이버 예약으로 신청해요</p><a href="/reserve.html#reserve">실시간 예약</a><a class="naver" href="https://booking.naver.com/booking/5/bizes/1763287" target="_blank" rel="noopener">네이버 예약</a></li>
+			<li class="reveal"><b>1</b><h3>견적 보고 예약</h3><p>실시간 예약이나 네이버 예약으로 신청해요</p><a href="#book" data-book>실시간 예약</a><a class="naver" href="https://booking.naver.com/booking/5/bizes/1763287" target="_blank" rel="noopener">네이버 예약</a></li>
 			<li class="reveal"><b>2</b><h3>장소·시간 안내</h3><p>장비를 받을 장소와 시간을 알려 드려요</p></li>
 			<li class="reveal"><b>3</b><h3>카운터에서 이름 확인</h3><p>예약자 이름으로 빠르게 확인해요</p></li>
 			<li class="reveal"><b>4</b><h3>사이즈 맞춰 받기</h3><p>입어 보고 맞는 사이즈로 바로 받아요</p></li>
@@ -439,8 +438,8 @@
 				<ul class="receipt_lines" id="receipt_lines"><li class="receipt_empty">품목과 인원을 골라 주세요</li></ul>
 				<p class="receipt_save" id="receipt_save" hidden>리프트권 할인 <b>-<span>0</span>원</b></p>
 				<p class="receipt_total"><span>합계</span><b><span id="receipt_total">0</span>원</b></p>
-				<a class="btn btn_violet btn_block" href="/reserve.html#reserve">이 견적으로 예약하기 <i class="xi-arrow-right" aria-hidden="true"></i></a>
-				<p class="receipt_note">실제 금액은 예약 화면에서 다시 확인해 주세요.</p>
+				<a class="btn btn_violet btn_block" href="#book" data-book="calc">이 견적으로 예약하기 <i class="xi-arrow-right" aria-hidden="true"></i></a>
+				<p class="receipt_note">예약 창에서 날짜를 고르면 금액을 다시 계산해 드려요.</p>
 			</div>
 		</div>
 	</div>
@@ -564,15 +563,96 @@
 	</div>
 </footer>
 
+<dialog id="book" class="book" aria-labelledby="book_title">
+	<div class="book_head">
+		<h2 id="book_title">실시간 예약 신청</h2>
+		<button type="button" class="book_close" data-book-close><i class="xi-close" aria-hidden="true"></i><span class="sound_only">닫기</span></button>
+	</div>
+	<form class="book_form" id="book_form" novalidate>
+		<div class="book_body">
+			<p class="calc_label">방문 일시</p>
+			<div class="book_grid">
+				<label class="book_field"><span>방문 날짜</span><input type="date" name="visitDate"></label>
+				<label class="book_field"><span>방문 시간</span><select name="visitTime"><option>07:30</option><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option><option>23:00</option></select></label>
+			</div>
+			<p class="book_day" id="book_day">날짜를 고르면 주중·주말 요금으로 계산해 드려요</p>
+			<p class="calc_label">렌탈</p>
+				<div class="qty_row"><span><b>장비</b><small>20,000원</small></span><div class="qty" data-book-qty="equip"><button type="button" data-step="-1" aria-label="장비 하나 빼기"><i class="xi-minus" aria-hidden="true"></i></button><output>0</output><button type="button" data-step="1" aria-label="장비 하나 더하기"><i class="xi-plus" aria-hidden="true"></i></button></div></div>
+				<div class="qty_row"><span><b>의류</b><small>20,000원</small></span><div class="qty" data-book-qty="wear"><button type="button" data-step="-1" aria-label="의류 하나 빼기"><i class="xi-minus" aria-hidden="true"></i></button><output>0</output><button type="button" data-step="1" aria-label="의류 하나 더하기"><i class="xi-plus" aria-hidden="true"></i></button></div></div>
+			<p class="calc_label">리프트권 <small>빌리시는 일행 모두 27% 할인</small></p>
+			<div class="seg seg4">
+				<label><input type="radio" name="liftHours" value="" checked><span>안 함</span></label>
+				<label><input type="radio" name="liftHours" value="3"><span>3시간</span></label>
+				<label><input type="radio" name="liftHours" value="4"><span>4시간</span></label>
+				<label><input type="radio" name="liftHours" value="6"><span>6시간</span></label>
+			</div>
+			<div class="book_lift" id="book_lift" hidden>
+				<div class="qty_row"><span><b>리프트권 대인</b></span><div class="qty" data-book-qty="liftAdult"><button type="button" data-step="-1" aria-label="리프트권 대인 하나 빼기"><i class="xi-minus" aria-hidden="true"></i></button><output>0</output><button type="button" data-step="1" aria-label="리프트권 대인 하나 더하기"><i class="xi-plus" aria-hidden="true"></i></button></div></div>
+				<div class="qty_row"><span><b>리프트권 소인</b></span><div class="qty" data-book-qty="liftChild"><button type="button" data-step="-1" aria-label="리프트권 소인 하나 빼기"><i class="xi-minus" aria-hidden="true"></i></button><output>0</output><button type="button" data-step="1" aria-label="리프트권 소인 하나 더하기"><i class="xi-plus" aria-hidden="true"></i></button></div></div>
+			</div>
+			<p class="calc_label">예약자 정보</p>
+			<label class="book_field"><span>이름</span><input type="text" name="guestName" autocomplete="name" maxlength="20" placeholder="홍길동"></label>
+			<label class="book_field"><span>휴대폰 번호</span><input type="tel" name="guestPhone" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000"></label>
+			<label class="book_field"><span>요청사항 (선택)</span><textarea name="memo" rows="2" maxlength="500" placeholder="키·신발 사이즈, 스키·보드 여부를 적어 주세요"></textarea></label>
+			<details class="book_terms">
+				<summary>이용약관 · 개인정보 수집·이용 안내 보기</summary>
+				<ul>
+					<li>장비 파손·분실 시 스키/보드 30만원, 기타 장비 원가의 70% 보상</li>
+					<li>리프트권 당일 취소 시 환불 불가, 익일 17시 전 취소 시 100% 환불</li>
+					<li>의류 심각한 오염 시 보상 책임 있음</li>
+				</ul>
+				<ul>
+					<li>수집 항목: 이름, 연락처, 방문 일시, 예약 내역 (요청사항은 선택)</li>
+					<li>이용 목적: 예약 접수·확인 및 관련 연락</li>
+					<li>보유 기간: 방문 예정일로부터 1년 (법령상 보존 의무가 있는 경우 그 기간)</li>
+					<li>동의를 거부하실 수 있으며, 이 경우 온라인 예약 대신 전화로 예약하실 수 있습니다.</li>
+				</ul>
+				<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침 전문 보기</a>
+			</details>
+			<label class="book_agree"><input type="checkbox" name="agree"><span>위 이용약관 및 개인정보 수집·이용에 동의합니다</span></label>
+		</div>
+		<div class="book_foot">
+			<p class="book_error" id="book_error" role="alert"></p>
+			<div class="book_sum"><span>예상 합계<small id="book_save" hidden>리프트권 <b>-<span>0</span>원</b> 할인</small></span><b><span id="book_total">0</span>원</b></div>
+			<button type="submit" class="btn btn_violet btn_block" id="book_submit">예약 신청하기</button>
+		</div>
+	</form>
+	<div class="book_result" id="book_done" hidden>
+		<i class="book_icon xi-check-circle" aria-hidden="true"></i>
+		<h3>예약 신청이 접수됐어요</h3>
+		<dl class="book_summary">
+			<div><dt>예약번호</dt><dd id="done_no"></dd></div>
+			<div><dt>예약자</dt><dd id="done_name"></dd></div>
+			<div><dt>방문 일시</dt><dd id="done_date"></dd></div>
+		</dl>
+		<ul class="receipt_lines" id="done_lines"></ul>
+		<p class="receipt_total"><span>예상 합계</span><b><span id="done_total">0</span>원</b></p>
+		<p class="book_note">변경·취소는 <a href="tel:010-9616-3421">010-9616-3421</a> 또는 카카오톡으로 연락 주세요.</p>
+		<button type="button" class="btn btn_violet btn_block" data-book-close>확인</button>
+	</div>
+	<div class="book_result" id="book_fail" hidden>
+		<i class="book_icon is-fail xi-error" aria-hidden="true"></i>
+		<h3>예약을 접수하지 못했어요</h3>
+		<p class="book_note">잠시 후 다시 시도하시거나 전화·카카오톡으로 예약해 주세요.</p>
+		<div class="book_fail_btns">
+			<a class="btn btn_line" href="tel:010-9616-3421"><i class="xi-call" aria-hidden="true"></i>전화 예약</a>
+			<a class="btn btn_kakao" href="https://pf.kakao.com/_AwxnaX/chat" target="_blank" rel="noopener"><i class="xi-kakaotalk" aria-hidden="true"></i>카톡 예약</a>
+		</div>
+		<button type="button" class="btn btn_violet btn_block" data-book-retry>다시 시도</button>
+	</div>
+</dialog>
+
 <nav id="quick" aria-label="빠른 메뉴">
 	<a class="q_tel" href="tel:010-9616-3421"><i class="xi-call" aria-hidden="true"></i><span>전화</span></a>
 	<a class="q_talk" href="https://pf.kakao.com/_AwxnaX/chat" target="_blank" rel="noopener"><i class="xi-kakaotalk" aria-hidden="true"></i><span>카톡</span></a>
 	<a class="q_naver" href="https://booking.naver.com/booking/5/bizes/1763287" target="_blank" rel="noopener"><i class="xi-naver" aria-hidden="true"></i><span>네이버예약</span></a>
-	<a class="q_book" href="/reserve.html#reserve"><i class="xi-calendar-check" aria-hidden="true"></i><span>실시간 예약</span></a>
+	<a class="q_book" href="#book" data-book><i class="xi-calendar-check" aria-hidden="true"></i><span>실시간 예약</span></a>
 </nav>
 
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 <script src="/new/nol.js"></script>
+<script src="/assets/js/holidays.js"></script>
+<script src="/new/book.js"></script>
 <!-- Smartlog -->
 <script type="text/javascript">
 	var hpt_info={'_account':'UHPT-39509', '_server': 'a31'};
@@ -582,6 +662,9 @@
 <script src="/assets/js/smlog-trace.js" defer></script>
 </body>
 </html>
+
+
+
 
 
 
