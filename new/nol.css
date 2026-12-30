@@ -400,6 +400,9 @@ em { font-style:normal; }
 .ft_logo b { font-weight:900; }
 .ft_links { display:flex; gap:16px; margin-top:12px !important; }
 .ft_links a { color:#e2e8f0; text-decoration:underline; text-underline-offset:3px; }
+.ft_bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; padding-top:16px; border-top:1px solid #1e293b; color:#64748b; font-size:12px; }
+.ft_admin { display:inline-flex; align-items:center; gap:4px; color:#94a3b8; font-size:12px; white-space:nowrap; }
+.ft_admin:hover { color:#fff; }
 
 /* 오른쪽 아래 둥근 빠른 메뉴 */
 #quick { position:fixed; right:22px; bottom:22px; z-index:45; display:flex; gap:6px; padding:6px; border-radius:999px; background:rgba(15,23,42,.92); backdrop-filter:blur(8px); box-shadow:0 14px 30px rgba(15,23,42,.3); }
@@ -462,7 +465,9 @@ em { font-style:normal; }
 	.hero_sub { margin-top:14px; font-size:15px; }
 	.hero_sub br { display:none; }
 	.hero_sub br + * { margin-left:.25em; }
-	.hero_price { width:100%; justify-content:space-between; margin-top:22px; padding:14px 18px; }
+	.hero_price { flex-wrap:wrap; width:100%; justify-content:space-between; gap:6px 12px; margin-top:22px; padding:14px 18px; }
+	.hp_label { font-size:14px; white-space:nowrap; }
+	.hp_label small { font-size:12px; }
 	.odo { font-size:44px; }
 	.hero_btns { display:grid; grid-template-columns:1fr 1fr; margin-top:18px; }
 
@@ -543,7 +548,9 @@ em { font-style:normal; }
 
 	.coupon { transform:none; }
 	.coupon_main { padding:22px 20px; }
-	.coupon_rates b { font-size:52px; }
+	.coupon_main { min-width:0; }
+	.coupon_rates { gap:18px; }
+	.coupon_rates b { font-size:46px; }
 	.coupon_stub { width:60px; }
 	.coupon_steps { gap:8px; }
 	.coupon_steps li { gap:8px; padding:12px; font-size:14px; }

@@ -302,4 +302,6 @@
 		if (event.target.closest('[data-book-retry]')) showView(form);
 	});
 	dialog.addEventListener('close', function () { document.documentElement.classList.remove('book_open'); });
+	// 블로그의 예약 버튼(/#book)으로 들어오면 바로 예약 창을 연다
+	if (location.hash === '#book') openBook('');
 })();
