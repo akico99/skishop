@@ -5,7 +5,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 
 const root = path.resolve(import.meta.dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'reserve.html'), 'utf8');
 const fillSrc = html.match(/function fillSlide\(d\) \{[\s\S]*?\n\}\n/)[0];
 
 function runFill(isPc, slide) {

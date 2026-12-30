@@ -4,7 +4,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import test from 'node:test';
 
-const html = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.resolve(import.meta.dirname, '..', 'reserve.html'), 'utf8');
 const mobileStart = html.indexOf('class="mobile-bottom-bar');
 const mobileEnd = html.indexOf('</div>', mobileStart);
 const mobileBar = html.slice(mobileStart, mobileEnd);

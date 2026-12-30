@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 const root = path.resolve(import.meta.dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'reserve.html'), 'utf8');
 
 test('lookbook uses real model and shop photos only', () => {
   // 의류: 전신 9 + 상의 위주 9 + 실제 매장 3, 장비: 실제 보유 장비 4

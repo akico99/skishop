@@ -54,7 +54,7 @@ test('admin keeps per-screen photos and hidden flags that were already saved', (
 });
 
 test('site shows each screen its own popup photo and skips slides hidden on that screen', () => {
-  const site = load('index.html', ['promoSlideImg', 'promoSlideShown']);
+  const site = load('reserve.html', ['promoSlideImg', 'promoSlideShown']);
   assert.equal(site.promoSlideImg(legacySlide, 'mobile'), legacySlide.img, 'old shared photo still shows on mobile');
   assert.equal(site.promoSlideImg(legacySlide, 'pc'), legacySlide.img, 'old shared photo still shows on PC');
 
@@ -67,7 +67,7 @@ test('site shows each screen its own popup photo and skips slides hidden on that
 });
 
 test('admin and site inline scripts still parse', () => {
-  for (const file of ['admin.html', 'index.html']) {
+  for (const file of ['admin.html', 'reserve.html']) {
     const scripts = [...read(file).matchAll(/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
     scripts.forEach((code, i) => {
       assert.doesNotThrow(() => new vm.Script(code, { filename: file + '#script' + i }), file + ' script ' + i);

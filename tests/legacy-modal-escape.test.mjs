@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import test from 'node:test';
 
 const root = path.resolve(import.meta.dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'reserve.html'), 'utf8');
 const snippetStart = html.indexOf('// ===== 이미지 팝업(모달) 열기/닫기 =====');
 const snippetEnd = html.indexOf('</script>', snippetStart);
 assert.ok(snippetStart >= 0 && snippetEnd > snippetStart, 'legacy image-modal handlers must exist');

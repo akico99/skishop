@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 
 const root = path.resolve(import.meta.dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(root, 'reserve.html'), 'utf8');
 const outfitSection = html.slice(html.indexOf('id="outfit-section"'), html.indexOf('id="lesson-section"'));
 const requires = (source, pattern, behavior) => assert.ok(pattern.test(source), `Missing behavior: ${behavior}`);
 
