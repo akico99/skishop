@@ -171,6 +171,18 @@
 			autoplay: reduceMotion ? false : { delay: 4000, disableOnInteraction: false },
 			pagination: { el: '.hero_dots', clickable: true }
 		});
+		// 의류 모델컷: 화면 폭에 따라 1~3장씩 보이고 좌우로 넘긴다
+		var lookBox = document.querySelector('.look-swiper');
+		new Swiper(lookBox, {
+			loop: true,
+			speed: reduceMotion ? 0 : 600,
+			spaceBetween: 12,
+			slidesPerView: 1.2,
+			breakpoints: { 768: { slidesPerView: 2 }, 1080: { slidesPerView: 2.4 } },
+			autoplay: reduceMotion ? false : { delay: 3000, disableOnInteraction: false },
+			pagination: { el: lookBox.querySelector('.look_pages'), type: 'fraction' },
+			navigation: { prevEl: lookBox.querySelector('.prod_prev'), nextEl: lookBox.querySelector('.prod_next') }
+		});
 		photoBoxes.forEach(function (box) {
 			new Swiper(box, {
 				loop: true,
@@ -204,24 +216,6 @@
 		});
 	});
 	renderParty();
-
-	// 옷 사진을 누르면 큰 모델컷을 바꾼다
-	var lookImage = document.getElementById('look_img');
-	var lookName = document.getElementById('look_name');
-	var lookButtons = document.querySelectorAll('.look_swatches button');
-	lookImage.addEventListener('load', function () { lookImage.classList.remove('is-changing'); });
-	lookButtons.forEach(function (button) {
-		button.addEventListener('click', function () {
-			lookButtons.forEach(function (other) { other.setAttribute('aria-checked', String(other === button)); });
-			var order = Array.prototype.indexOf.call(lookButtons, button) + 1;
-			lookImage.classList.add('is-changing');
-			window.setTimeout(function () {
-				lookImage.src = button.getAttribute('data-img');
-				lookName.textContent = order + ' / ' + lookButtons.length;
-			}, reduceMotion ? 0 : 200);
-		});
-		new Image().src = button.getAttribute('data-img');
-	});
 
 	// 리프트권 주중·주말 전환
 	var passList = document.getElementById('pass_list');
@@ -333,6 +327,8 @@
 	form.addEventListener('change', updateReceipt);
 	updateReceipt();
 })();
+
+
 
 
 

@@ -230,20 +230,14 @@ em { font-style:normal; }
 .store_txt p { margin-top:6px; color:#e2e8f0; font-size:16px; }
 
 /* 의류: 색 칩으로 모델컷 바꾸기 */
+.look_picker { min-width:0; }
+.look-swiper { position:relative; overflow:hidden; border-radius:var(--radius); }
+.look-swiper .swiper-slide { overflow:hidden; border-radius:22px; background:#eef0f3; }
+.look-swiper .swiper-slide img { width:100%; aspect-ratio:3 / 4; object-fit:cover; object-position:50% 0; }
+.look-swiper .look_badge { position:absolute; z-index:2; top:16px; left:16px; }
+.look_pages { position:absolute; z-index:2; left:auto !important; right:16px; bottom:16px !important; width:auto !important; padding:4px 12px; border-radius:999px; background:rgba(15,23,42,.7); color:#fff; font-size:13px; font-weight:800; }
 .wear_wrap { display:grid; grid-template-columns:1.25fr .75fr; gap:48px; align-items:center; }
-.look_picker { display:grid; grid-template-columns:minmax(0, 1fr) 230px; gap:14px; }
-.look_stage { position:relative; margin:0; overflow:hidden; aspect-ratio:3 / 4; max-height:720px; border-radius:var(--radius); background:#eef0f3; }
-.look_stage img { width:100%; height:100%; object-fit:cover; object-position:50% 0; transition:opacity .25s; }
-.look_stage img.is-changing { opacity:0; }
-.look_stage figcaption { position:absolute; left:18px; bottom:18px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; }
 .look_badge { padding:4px 10px; border-radius:999px; background:var(--violet); color:#fff; font-size:12px; font-weight:800; }
-.look_stage figcaption b { padding:6px 14px; border-radius:12px; background:rgba(255,255,255,.95); font-size:18px; font-weight:900; }
-.look_swatches { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); align-content:start; gap:8px; }
-.look_swatches button { padding:0; overflow:hidden; aspect-ratio:3 / 4; border:2px solid transparent; border-radius:14px; background:#eef0f3; transition:border-color .2s, opacity .2s; opacity:.7; }
-.look_swatches button img { width:100%; height:100%; object-fit:cover; object-position:50% 15%; }
-.look_swatches button:hover { opacity:1; }
-.look_swatches button:hover { border-color:var(--lilac); }
-.look_swatches button[aria-checked="true"] { border-color:var(--violet); opacity:1; box-shadow:0 6px 14px rgba(109,90,205,.25); }
 .price_tag { position:relative; display:flex; flex-direction:column; width:fit-content; padding:22px 34px 22px 44px; border-radius:6px 22px 22px 6px; background:var(--navy); color:#fff; }
 .price_tag::before { content:""; position:absolute; left:16px; top:18px; width:12px; height:12px; border-radius:50%; background:#fff; box-shadow:inset 0 1px 3px rgba(15,23,42,.5); }
 .price_tag span { color:#a5b4fc; font-size:14px; font-weight:800; }
@@ -574,11 +568,6 @@ em { font-style:normal; }
 	.store_txt h3::before { width:22px; margin-bottom:8px; }
 	.store_txt p { font-size:13px; }
 
-	.look_picker { grid-template-columns:minmax(0, 1fr); }
-	.look_swatches { gap:8px; margin:0 -18px; padding:4px 18px 6px; overflow-x:auto; scrollbar-width:none; }
-	.look_swatches::-webkit-scrollbar { display:none; }
-	.look_swatches { display:flex; }
-	.look_swatches button { flex:0 0 64px; border-radius:12px; }
 	.wear_wrap { gap:28px; }
 	.price_tag b { font-size:38px; }
 
@@ -636,6 +625,8 @@ em { font-style:normal; }
 	#quick a { flex:1; flex-direction:column; gap:2px; padding:8px 4px; font-size:12px; }
 	#quick .q_book { flex:1.3; }
 }
+
+
 
 
 
